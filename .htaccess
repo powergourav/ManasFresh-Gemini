@@ -1,0 +1,37 @@
+# ManasFresh Root .htaccess
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block hidden files & dotfiles (except .well-known)
+    RewriteCond %{REQUEST_URI} "(^|/)\."
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteRule .* - [F,L]
+
+    # Block direct access to sensitive non-public directories (defense in depth)
+    RewriteRule ^(includes|database|storage|bin|tests|config|vendor|\.github)(/|$) - [F,L]
+
+    # Block direct execution/access of composer/config/doc files
+    RewriteRule ^(composer\.(json|lock)|phpunit\.xml|\.env(\..*)?|.*\.sql|.*\.md)$ - [F,L]
+
+    # SEO routes
+    RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+    RewriteRule ^robots\.txt$ robots.php [L,QSA]
+</IfModule>
+
+# Security headers baseline (PHP also sends dynamic CSP + HSTS)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always unset X-Powered-By
+</IfModule>
+
+# Upload limits (best effort; php.ini / .user.ini may govern on FPM)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 6M
+    php_value post_max_size 8M
+    php_flag expose_php Off
+</IfModule>

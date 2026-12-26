@@ -1,0 +1,38 @@
+# Private runtime & secrets
+/storage/private/*
+!/storage/private/.htaccess
+!/storage/private/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+/storage/temp/*
+!/storage/temp/.gitkeep
+/config/config.json
+/config/config.php
+.env
+install.lock
+setup-token.txt
+
+# Uploaded media (runtime; keep demo seed images referenced by database/demo-ayurvedic-seed.sql)
+/uploads/images/products/*
+/uploads/images/categories/*
+/uploads/images/blog/*
+/uploads/images/slides/*
+!/uploads/images/*/.gitkeep
+!/uploads/images/slides/ayur_hero_*.jpg
+!/uploads/images/categories/cat_*.jpg
+!/uploads/images/products/ayur_*.jpg
+!/uploads/images/blog/blog_*.jpg
+
+# Composer vendor (committed composer.lock only)
+/vendor/
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+.phpunit.result.cache

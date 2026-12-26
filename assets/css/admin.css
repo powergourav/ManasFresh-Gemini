@@ -1,0 +1,69 @@
+/* ManasFresh Admin Panel Styles */
+:root {
+  --mfa-sidebar: #162e20;
+  --mfa-accent: #2c6443;
+  --mfa-bg: #f3f5f3;
+  --mfa-border: #dde3de;
+}
+body { background: var(--mfa-bg); color: #1b2720; font-family: system-ui, -apple-system, sans-serif; }
+.mfa-wrap { display: flex; min-height: 100vh; }
+.mfa-sidebar {
+  width: 250px;
+  background: var(--mfa-sidebar);
+  color: #dbe6de;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mfa-sidebar .brand {
+  padding: 20px 20px 16px;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.mfa-nav { list-style: none; padding: 12px 10px; margin: 0; flex: 1; }
+.mfa-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  color: #cfe0d4;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.91rem;
+  margin-bottom: 2px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.mfa-nav a:hover { background: rgba(255,255,255,0.09); color: #fff; }
+.mfa-nav a.active { background: #c8913a; color: #162e20; font-weight: 600; }
+.mfa-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mfa-topbar {
+  background: #fff;
+  border-bottom: 1px solid var(--mfa-border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mfa-content { padding: 24px; flex: 1; }
+.mfa-metric {
+  background: #fff;
+  border: 1px solid var(--mfa-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.mfa-metric:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); color: inherit; }
+.mfa-metric .val { font-size: 1.55rem; font-weight: 700; color: var(--mfa-sidebar); }
+.mfa-metric .lbl { font-size: 0.82rem; color: #5b6961; text-transform: uppercase; letter-spacing: 0.04em; }
+.mfa-card { background: #fff; border: 1px solid var(--mfa-border); border-radius: 12px; }
+@media (max-width: 991px) {
+  .mfa-wrap { flex-direction: column; }
+  .mfa-sidebar { width: 100%; }
+  .mfa-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+}

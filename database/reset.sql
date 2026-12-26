@@ -1,0 +1,26 @@
+-- DESTRUCTIVE: drops all 23 ManasFresh tables (and their triggers). Back up first.
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS `email_outbox`;
+DROP TABLE IF EXISTS `admin_audit_logs`;
+DROP TABLE IF EXISTS `idempotency_keys`;
+DROP TABLE IF EXISTS `otp_attempts`;
+DROP TABLE IF EXISTS `hero_slides`;
+DROP TABLE IF EXISTS `blog_posts`;
+DROP TABLE IF EXISTS `order_payments`;
+DROP TABLE IF EXISTS `wallet_transactions`;
+DROP TABLE IF EXISTS `wallet_requests`;
+DROP TABLE IF EXISTS `document_sequences`;
+DROP TABLE IF EXISTS `order_status_logs`;
+DROP TABLE IF EXISTS `order_items`;
+DROP TABLE IF EXISTS `orders`;
+DROP TABLE IF EXISTS `cart`;
+DROP TABLE IF EXISTS `addresses`;
+DROP TABLE IF EXISTS `pincodes`;
+DROP TABLE IF EXISTS `shipping_rates`;
+DROP TABLE IF EXISTS `shipping_zones`;
+DROP TABLE IF EXISTS `products`;
+DROP TABLE IF EXISTS `categories`;
+DROP TABLE IF EXISTS `settings`;
+DROP TABLE IF EXISTS `users`;
+DROP TABLE IF EXISTS `schema_migrations`;
+SET FOREIGN_KEY_CHECKS = 1;

@@ -1,0 +1,25 @@
+<?php /* ManasFresh private configuration (generated). Do not publish. */ exit; ?>
+{
+    "db": {
+        "host": "127.0.0.1",
+        "port": 3306,
+        "name": "manasfresh",
+        "user": "manasfresh_user",
+        "pass": "",
+        "charset": "utf8mb4"
+    },
+    "app": {
+        "env": "production",
+        "base_url": "https://example.com",
+        "base_path": "",
+        "timezone": "Asia/Kolkata",
+        "secret_key": "",
+        "trusted_proxies": [],
+        "debug": false
+    },
+    "paths": {
+        "private_dir": "/path/to/manasfresh-private"
+    },
+    "installed_at": "2026-01-01T00:00:00Z",
+    "schema_version": 3
+}
