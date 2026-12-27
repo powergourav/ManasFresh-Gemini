@@ -68,6 +68,7 @@ use ManasFresh\Http\Page;
                 $prodPriceFormatted = Money::formatInr(Money::toPaise($product['effective_price']), $currencySymbol);
                 $prodAbsUrl = Url::absolute('product.php?slug=' . rawurlencode((string) $product['slug']));
                 $prodWaUrl = \ManasFresh\Services\WhatsApp::productOrderLink($product, $prodPriceFormatted, $prodAbsUrl, 1);
+                $prodDeliveryWaUrl = \ManasFresh\Services\WhatsApp::deliveryHelpLink($product, $prodAbsUrl);
                 ?>
                 <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
                     <?php if ($product['in_stock']): ?>
@@ -96,11 +97,11 @@ use ManasFresh\Http\Page;
                         <button type="submit" class="btn btn-sm btn-mf-outline">Check</button>
                     </form>
                     <div id="mf-pincode-result"></div>
-                    <?php if ($prodWaUrl !== null): ?>
+                    <?php if ($prodDeliveryWaUrl !== null): ?>
                         <div class="small text-muted mt-2">
-                            <i class="bi bi-truck me-1"></i>Pan-India shipping available &middot;
-                            <a href="<?= Page::e($prodWaUrl) ?>" target="_blank" rel="noopener noreferrer" class="mf-wa-link">
-                                <i class="bi bi-whatsapp me-1"></i>Confirm shipping on WhatsApp
+                            <i class="bi bi-truck me-1"></i>Need delivery time or COD help?
+                            <a href="<?= Page::e($prodDeliveryWaUrl) ?>" target="_blank" rel="noopener noreferrer" class="mf-wa-link">
+                                <i class="bi bi-whatsapp me-1"></i>Ask on WhatsApp
                             </a>
                         </div>
                     <?php endif; ?>

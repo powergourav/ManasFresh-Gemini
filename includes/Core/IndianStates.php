@@ -64,7 +64,7 @@ final class IndianStates
     {
         $out = [];
         foreach (self::STATES as $code => $name) {
-            $out[] = ['code' => $code, 'name' => $name];
+            $out[] = ['code' => (string) $code, 'name' => $name];
         }
         return $out;
     }
@@ -84,7 +84,7 @@ final class IndianStates
         $needle = strtolower(trim($name));
         foreach (self::STATES as $code => $stateName) {
             if (strtolower($stateName) === $needle) {
-                return $code;
+                return (string) $code;
             }
         }
         return null;

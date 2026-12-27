@@ -54,7 +54,7 @@ final class WhatsApp
     public static function generalOrderLink(): ?string
     {
         $site = Settings::get('site_name', 'ManasFresh');
-        return self::link("Namaste {$site}! I would like to place an order with Pan-India shipping. Please assist me.");
+        return self::link("Namaste {$site}! I would like to explore your products and place an order. Could you please help me?");
     }
 
     /**
@@ -67,8 +67,23 @@ final class WhatsApp
         $name = (string) ($product['name'] ?? 'Product');
         $sku = (string) ($product['sku'] ?? '');
         $unit = !empty($product['unit_label']) ? ' (' . (string) $product['unit_label'] . ')' : '';
+        $inStock = !array_key_exists('in_stock', $product) || (bool) $product['in_stock'];
+
+        if (!$inStock) {
+            $lines = [
+                "Namaste {$site}! I would like to enquire about restock for:",
+                "• Product: {$name}{$unit}",
+            ];
+            if ($sku !== '') {
+                $lines[] = "• SKU: {$sku}";
+            }
+            $lines[] = "• Link: {$productUrl}";
+            $lines[] = "Please let me know when it will be available to order.";
+            return self::link(implode("\n", $lines));
+        }
+
         $lines = [
-            "Namaste {$site}! I want to order:",
+            "Namaste {$site}! I would like to order:",
             "• Product: {$name}{$unit}",
         ];
         if ($sku !== '') {
@@ -77,7 +92,24 @@ final class WhatsApp
         $lines[] = "• Price: {$priceFormatted} (incl. GST)";
         $lines[] = "• Quantity: {$qty}";
         $lines[] = "• Link: {$productUrl}";
-        $lines[] = "Please confirm Pan-India shipping & delivery details for my pincode.";
+        $lines[] = "Please confirm availability and payment steps.";
+        return self::link(implode("\n", $lines));
+    }
+
+    /**
+     * @param array<string, mixed> $product
+     */
+    public static function deliveryHelpLink(array $product, string $productUrl): ?string
+    {
+        $site = Settings::get('site_name', 'ManasFresh');
+        $name = (string) ($product['name'] ?? 'Product');
+        $unit = !empty($product['unit_label']) ? ' (' . (string) $product['unit_label'] . ')' : '';
+        $lines = [
+            "Namaste {$site}! Please share expected delivery time and COD eligibility for:",
+            "• Product: {$name}{$unit}",
+            "• Link: {$productUrl}",
+            "My pincode is: ",
+        ];
         return self::link(implode("\n", $lines));
     }
 }

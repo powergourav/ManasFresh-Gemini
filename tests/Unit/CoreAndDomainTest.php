@@ -162,6 +162,10 @@ final class CoreAndDomainTest extends TestCase
     public function testPhoneGstinStatesAndValidators(): void
     {
         self::assertCount(35 + 1, IndianStates::list());
+        foreach (IndianStates::list() as $st) {
+            self::assertIsString($st['code']);
+        }
+        self::assertSame('10', IndianStates::codeByName('Bihar'));
         self::assertSame('Maharashtra', IndianStates::name('27'));
         self::assertSame('+919876543210', Phone::normalize('0 98765-43210'));
         self::assertSame('+919876543210', Phone::normalize('919876543210'));

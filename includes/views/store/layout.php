@@ -128,7 +128,7 @@ $waOrderUrl = \ManasFresh\Services\WhatsApp::generalOrderLink();
                 <p class="small mb-1"><i class="bi bi-geo-alt me-2 text-warning"></i><?= Page::e($siteAddress) ?></p>
                 <?php if ($siteEmail !== ''): ?><p class="small mb-1"><i class="bi bi-envelope me-2 text-warning"></i><a href="mailto:<?= Page::e($siteEmail) ?>"><?= Page::e($siteEmail) ?></a></p><?php endif; ?>
                 <?php if ($sitePhone !== ''): ?><p class="small mb-1"><i class="bi bi-telephone me-2 text-warning"></i><?= Page::e($sitePhone) ?></p><?php endif; ?>
-                <?php if ($waOrderUrl !== null): ?><p class="small mb-0"><i class="bi bi-whatsapp me-2" style="color:#5ae28a"></i><a href="<?= Page::e($waOrderUrl) ?>" target="_blank" rel="noopener noreferrer">Order on WhatsApp (Pan-India)</a></p><?php endif; ?>
+                <?php if ($waOrderUrl !== null): ?><p class="small mb-0"><i class="bi bi-whatsapp me-2" style="color:#5ae28a"></i><a href="<?= Page::e($waOrderUrl) ?>" target="_blank" rel="noopener noreferrer">Chat &amp; Order on WhatsApp</a></p><?php endif; ?>
             </div>
             <div class="col-6 col-lg-2">
                 <h6 class="text-white fw-semibold mb-3">Shop</h6>
@@ -179,7 +179,7 @@ $waOrderUrl = \ManasFresh\Services\WhatsApp::generalOrderLink();
        target="_blank"
        rel="noopener noreferrer"
        class="mf-wa-float"
-       aria-label="Order on WhatsApp — Pan-India Shipping">
+       aria-label="Chat and order on WhatsApp">
         <i class="bi bi-whatsapp" aria-hidden="true"></i>
         <span class="mf-wa-float-label">Order on WhatsApp</span>
     </a>

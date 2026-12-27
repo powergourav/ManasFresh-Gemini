@@ -57,12 +57,12 @@ document.addEventListener('DOMContentLoaded', async function () {
             const waDigits = window.MF_CONFIG && window.MF_CONFIG.whatsappDigits;
             let waBtnHtml = '';
             if (waDigits) {
-                const waLines = ['Namaste ' + ((window.MF_CONFIG && window.MF_CONFIG.siteName) || 'ManasFresh') + '! I would like to order (Pan-India shipping):'];
+                const waLines = ['Namaste ' + ((window.MF_CONFIG && window.MF_CONFIG.siteName) || 'ManasFresh') + '! Here is my cart — I would like to confirm this order:'];
                 data.items.forEach(it => {
                     waLines.push('• ' + it.name + (it.unit_label ? ' (' + it.unit_label + ')' : '') + ' × ' + it.quantity + ' — ' + MFApi.formatInr(it.line_total));
                 });
                 waLines.push('Subtotal: ' + MFApi.formatInr(data.subtotal) + ' (incl. GST)');
-                waLines.push('Please share shipping & payment confirmation.');
+                waLines.push('Please share delivery charges and payment steps.');
                 const waHref = 'https://wa.me/' + encodeURIComponent(waDigits) + '?text=' + encodeURIComponent(waLines.join('\n'));
                 waBtnHtml = '<a href="' + MFApi.esc(waHref) + '" target="_blank" rel="noopener noreferrer" class="btn btn-mf-whatsapp w-100 mt-2"><i class="bi bi-whatsapp me-2"></i>Order via WhatsApp</a>';
             }

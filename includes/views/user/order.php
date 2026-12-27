@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
             const waDigits = window.MF_CONFIG && window.MF_CONFIG.whatsappDigits;
             const waOrderSupport = waDigits
-                ? 'https://wa.me/' + encodeURIComponent(waDigits) + '?text=' + encodeURIComponent('Namaste ' + ((window.MF_CONFIG && window.MF_CONFIG.siteName) || 'ManasFresh') + '! I need Pan-India shipping / order help for Order ' + o.order_number + ' (Total: ' + MFApi.formatInr(o.final_amount) + ').')
+                ? 'https://wa.me/' + encodeURIComponent(waDigits) + '?text=' + encodeURIComponent('Namaste ' + ((window.MF_CONFIG && window.MF_CONFIG.siteName) || 'ManasFresh') + '! I have a question about my Order ' + o.order_number + ' (Total: ' + MFApi.formatInr(o.final_amount) + '). Please share the latest update.')
                 : '';
 
             html += '<div class="d-flex flex-wrap gap-2 mb-3">'
