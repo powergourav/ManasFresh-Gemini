@@ -55,6 +55,11 @@ $orders = Database::fetchAll(
 
 ob_start();
 ?>
+<div class="d-flex justify-content-end mb-3">
+    <a href="<?= AdminPage::e(Url::to('admin/manual-order.php')) ?>" class="btn btn-sm btn-success">
+        <i class="bi bi-whatsapp me-1"></i>+ WhatsApp / Manual Order
+    </a>
+</div>
 <form class="mfa-card p-3 mb-3 row g-2 align-items-end" method="get">
     <div class="col-md-3"><label class="form-label small mb-1">Search</label><input class="form-control form-control-sm" name="q" value="<?= AdminPage::e($q) ?>" placeholder="Order no, invoice, phone"></div>
     <div class="col-md-2"><label class="form-label small mb-1">Order Status</label><select class="form-select form-select-sm" name="order_status"><option value="">All</option><?php foreach (['pending','confirmed','processing','shipped','delivered','returned','cancelled'] as $st): ?><option value="<?= $st ?>" <?= ($_GET['order_status'] ?? '') === $st ? 'selected' : '' ?>><?= $st ?></option><?php endforeach; ?></select></div>

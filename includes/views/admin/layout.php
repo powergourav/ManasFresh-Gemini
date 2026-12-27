@@ -6,6 +6,7 @@ use ManasFresh\Http\AdminPage;
 $nav = [
     'dashboard' => ['Dashboard', 'bi-speedometer2', 'index.php'],
     'orders' => ['Orders', 'bi-box-seam', 'orders.php'],
+    'manual_order' => ['WhatsApp / Manual Order', 'bi-whatsapp', 'manual-order.php'],
     'products' => ['Products', 'bi-grid', 'products.php'],
     'categories' => ['Categories', 'bi-tags', 'categories.php'],
     'slides' => ['Hero Slides', 'bi-images', 'slides.php'],
