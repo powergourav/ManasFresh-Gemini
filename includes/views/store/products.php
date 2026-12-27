@@ -69,11 +69,23 @@ $totalPages = max(1, (int) ceil($result['total'] / max(1, $result['page_size']))
             <?php else: ?>
                 <div class="row g-3">
                     <?php foreach ($result['items'] as $prod): ?>
+                        <?php
+                        $badgeText = 'SALE';
+                        if ($prod['sale_price'] !== null) {
+                            $listP = Money::toPaise($prod['price']);
+                            $saleP = Money::toPaise($prod['sale_price']);
+                            if ($listP > 0 && $saleP < $listP) {
+                                $pctOff = (int) round((($listP - $saleP) / $listP) * 100);
+                                if ($pctOff >= 1) $badgeText = $pctOff . '% OFF';
+                            }
+                        }
+                        ?>
                         <div class="col-6 col-md-4">
                             <div class="mf-card mf-product-card">
                                 <a href="<?= Page::e($prod['url']) ?>" class="mf-product-img-wrap d-block">
-                                    <?php if ($prod['sale_price'] !== null): ?><span class="mf-sale-badge">SALE</span><?php endif; ?>
+                                    <?php if ($prod['sale_price'] !== null): ?><span class="mf-sale-badge"><?= Page::e($badgeText) ?></span><?php endif; ?>
                                     <img src="<?= Page::e($prod['main_image_url']) ?>" alt="<?= Page::e($prod['name']) ?>" loading="lazy">
+                                    <span class="mf-hover-pill"><i class="bi bi-eye me-1"></i>View Details</span>
                                 </a>
                                 <div class="p-3 d-flex flex-column flex-grow-1">
                                     <h2 class="h6 fw-semibold mb-1"><a href="<?= Page::e($prod['url']) ?>" class="text-decoration-none text-dark"><?= Page::e($prod['name']) ?></a></h2>

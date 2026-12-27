@@ -92,7 +92,7 @@ $waOrderUrl = \ManasFresh\Services\WhatsApp::generalOrderLink();
                 <li class="nav-item"><a class="nav-link" href="<?= Page::e(Url::to('about.php')) ?>">About</a></li>
             </ul>
             <form class="d-flex me-lg-3 my-2 my-lg-0" action="<?= Page::e(Url::to('products.php')) ?>" method="get" role="search">
-                <input class="form-control form-control-sm rounded-start-pill border-end-0 ps-3" type="search" name="q" placeholder="Search organic goods..." aria-label="Search products">
+                <input class="form-control form-control-sm rounded-start-pill border-end-0 ps-3" type="search" name="q" placeholder="Search products..." aria-label="Search products">
                 <button class="btn btn-sm btn-outline-secondary rounded-end-pill border-start-0 pe-3" type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
             </form>
             <div class="d-flex align-items-center gap-2">

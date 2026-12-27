@@ -55,7 +55,17 @@ final class Url
 
     public static function asset(string $path): string
     {
-        return self::to('assets/' . ltrim($path, '/'));
+        $clean = ltrim($path, '/');
+        $url = self::to('assets/' . $clean);
+        $ext = strtolower(pathinfo($clean, PATHINFO_EXTENSION));
+        if (($ext === 'css' || $ext === 'js') && defined('MANASFRESH_ROOT')) {
+            $full = MANASFRESH_ROOT . '/assets/' . $clean;
+            $mtime = @filemtime($full);
+            if ($mtime !== false) {
+                $url .= '?v=' . $mtime;
+            }
+        }
+        return $url;
     }
 
     public static function image(string $folder, ?string $filename): string

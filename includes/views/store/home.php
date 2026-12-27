@@ -132,8 +132,10 @@ $basePath = Url::basePath();
         <?php foreach (array_slice($categories, 0, 6) as $cat): ?>
             <div class="col-6 col-md-4 col-lg-2">
                 <a href="<?= Page::e(Url::to('products.php?category=' . rawurlencode($cat['slug']))) ?>" class="text-decoration-none text-dark">
-                    <div class="mf-card text-center p-3 h-100">
-                        <img src="<?= Page::e($cat['image_url']) ?>" alt="<?= Page::e($cat['name']) ?>" class="rounded-3 mb-2 w-100" style="aspect-ratio:1/1;object-fit:cover;">
+                    <div class="mf-card mf-cat-card text-center p-3 h-100">
+                        <div class="mf-cat-img-wrap mb-2">
+                            <img src="<?= Page::e($cat['image_url']) ?>" alt="<?= Page::e($cat['name']) ?>" class="w-100 h-100" style="object-fit:cover;">
+                        </div>
                         <div class="fw-semibold small"><?= Page::e($cat['name']) ?></div>
                     </div>
                 </a>
@@ -159,13 +161,25 @@ $basePath = Url::basePath();
     <?php else: ?>
         <div class="row g-3 g-md-4">
             <?php foreach ($featured as $prod): ?>
+                <?php
+                $badgeText = 'SALE';
+                if ($prod['sale_price'] !== null) {
+                    $listP = Money::toPaise($prod['price']);
+                    $saleP = Money::toPaise($prod['sale_price']);
+                    if ($listP > 0 && $saleP < $listP) {
+                        $pctOff = (int) round((($listP - $saleP) / $listP) * 100);
+                        if ($pctOff >= 1) $badgeText = $pctOff . '% OFF';
+                    }
+                }
+                ?>
                 <div class="col-6 col-md-4 col-lg-3">
                     <div class="mf-card mf-product-card">
                         <a href="<?= Page::e($prod['url']) ?>" class="mf-product-img-wrap d-block">
                             <?php if ($prod['sale_price'] !== null): ?>
-                                <span class="mf-sale-badge">SALE</span>
+                                <span class="mf-sale-badge"><?= Page::e($badgeText) ?></span>
                             <?php endif; ?>
                             <img src="<?= Page::e($prod['main_image_url']) ?>" alt="<?= Page::e($prod['name']) ?>" loading="lazy">
+                            <span class="mf-hover-pill"><i class="bi bi-eye me-1"></i>View Details</span>
                         </a>
                         <div class="p-3 d-flex flex-column flex-grow-1">
                             <?php if (!empty($prod['category_name'])): ?>
@@ -212,9 +226,9 @@ $basePath = Url::basePath();
     <div class="row g-3 g-md-4">
         <?php foreach ($latestBlogs as $b): ?>
             <div class="col-md-4">
-                <article class="mf-card h-100 overflow-hidden d-flex flex-column">
-                    <a href="<?= Page::e($b['url']) ?>" class="d-block">
-                        <img src="<?= Page::e($b['image_url']) ?>" alt="<?= Page::e($b['title']) ?>" class="w-100" style="aspect-ratio:16/10;object-fit:cover;" loading="lazy">
+                <article class="mf-card mf-blog-card h-100 overflow-hidden d-flex flex-column">
+                    <a href="<?= Page::e($b['url']) ?>" class="mf-blog-img-wrap d-block">
+                        <img src="<?= Page::e($b['image_url']) ?>" alt="<?= Page::e($b['title']) ?>" class="w-100 h-100" style="object-fit:cover;" loading="lazy">
                     </a>
                     <div class="p-3 d-flex flex-column flex-grow-1">
                         <h3 class="h6 fw-semibold"><a href="<?= Page::e($b['url']) ?>" class="text-decoration-none text-dark"><?= Page::e($b['title']) ?></a></h3>

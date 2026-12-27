@@ -18,13 +18,14 @@ use ManasFresh\Http\Page;
     <div class="mf-card p-3 p-md-4">
         <div class="row g-4">
             <div class="col-md-5">
-                <div class="rounded-3 overflow-hidden bg-light border mb-2" style="aspect-ratio:1/1">
-                    <img id="mf-main-prod-img" src="<?= Page::e($product['main_image_url']) ?>" alt="<?= Page::e($product['name']) ?>" class="w-100 h-100" style="object-fit:cover">
+                <div id="mf-prod-zoom-wrap" class="mf-prod-zoom-wrap rounded-3 border mb-2" title="Hover to zoom · Click to expand">
+                    <img id="mf-main-prod-img" src="<?= Page::e($product['main_image_url']) ?>" alt="<?= Page::e($product['name']) ?>">
+                    <span class="mf-zoom-hint"><i class="bi bi-zoom-in me-1"></i>Zoom</span>
                 </div>
                 <?php if (count($product['image_urls']) > 1): ?>
                     <div class="d-flex gap-2 flex-wrap">
                         <?php foreach ($product['image_urls'] as $imgUrl): ?>
-                            <img src="<?= Page::e($imgUrl) ?>" alt="" class="rounded border" style="width:68px;height:68px;object-fit:cover;cursor:pointer" data-thumb-src="<?= Page::e($imgUrl) ?>">
+                            <img src="<?= Page::e($imgUrl) ?>" alt="" class="rounded mf-thumb-btn" data-thumb-src="<?= Page::e($imgUrl) ?>">
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
@@ -115,11 +116,6 @@ use ManasFresh\Http\Page;
     </div>
 </div>
 <script nonce="<?= \ManasFresh\Core\SecurityHeaders::nonce() ?>">
-document.querySelectorAll('[data-thumb-src]').forEach(function (el) {
-    el.addEventListener('click', function () {
-        document.getElementById('mf-main-prod-img').src = el.getAttribute('data-thumb-src');
-    });
-});
 (function () {
     const qtyEl = document.getElementById('prod-qty');
     const waBtn = document.getElementById('mf-prod-wa-btn');
