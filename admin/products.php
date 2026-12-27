@@ -24,7 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = (int) ($_POST['id'] ?? 0);
             $name = Validator::cleanSingleLine((string) ($_POST['name'] ?? ''), 190);
             $sku = strtoupper(Validator::cleanSingleLine((string) ($_POST['sku'] ?? ''), 80));
-            $slug = Validator::slugify((string) ($_POST['slug'] ?: $name));
+            $slugRaw = trim((string) ($_POST['slug'] ?? ''));
+            if ($slugRaw === '' && $id > 0) {
+                $slugRaw = (string) (Database::fetchValue('SELECT slug FROM products WHERE id = ?', [$id]) ?? '');
+            }
+            $slug = Validator::slugify($slugRaw !== '' ? $slugRaw : $name);
             $pricePaise = Money::toPaise((string) ($_POST['price'] ?? '0'));
             $saleRaw = trim((string) ($_POST['sale_price'] ?? ''));
             $salePaise = $saleRaw !== '' ? Money::toPaise($saleRaw) : null;
