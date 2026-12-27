@@ -369,7 +369,69 @@ body {
 }
 
 /* Toast */
-.mf-toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1080; }
+.mf-toast-container { position: fixed; bottom: 86px; right: 20px; z-index: 1090; }
+
+/* WhatsApp Order Connect */
+.btn-mf-whatsapp {
+  background: #1ea952;
+  border-color: #1ea952;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-mf-whatsapp:hover, .btn-mf-whatsapp:focus {
+  background: #168a41;
+  border-color: #168a41;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(30, 169, 82, 0.28);
+}
+.mf-wa-topbar-link {
+  color: #9df0b9;
+  text-decoration: none;
+  font-weight: 600;
+}
+.mf-wa-topbar-link:hover { color: #fff; text-decoration: underline; }
+.mf-wa-link {
+  color: #168a41;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mf-wa-link:hover { color: #0f6830; text-decoration: underline; }
+.mf-wa-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1080;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1ea952;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(22, 138, 65, 0.38);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.mf-wa-float:hover, .mf-wa-float:focus {
+  background: #168a41;
+  color: #fff;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(22, 138, 65, 0.45);
+}
+.mf-wa-float i { font-size: 1.25rem; line-height: 1; }
+@media (max-width: 575px) {
+  .mf-wa-float { right: 16px; bottom: 16px; padding: 13px; border-radius: 50%; }
+  .mf-wa-float .mf-wa-float-label { display: none; }
+  .mf-wa-float i { font-size: 1.45rem; }
+}
+@media print {
+  .mf-wa-float { display: none !important; }
+}
 
 /* QR box */
 .mf-qr-box { display: inline-block; padding: 14px; background: #fff; border: 1px solid var(--mf-border); border-radius: 12px; }

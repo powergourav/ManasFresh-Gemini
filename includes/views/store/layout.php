@@ -17,6 +17,8 @@ $grievanceEmail = Settings::get('grievance_officer_email', '');
 $siteAddress = Settings::get('site_address', 'India');
 $siteEmail = Settings::get('site_email', '');
 $sitePhone = Settings::get('site_phone', '');
+$waDigits = \ManasFresh\Services\WhatsApp::numberDigits();
+$waOrderUrl = \ManasFresh\Services\WhatsApp::generalOrderLink();
 ?>
 <!doctype html>
 <html lang="en">
@@ -37,9 +39,11 @@ $sitePhone = Settings::get('site_phone', '');
         window.MF_CONFIG = <?= json_encode([
             'basePath' => Url::basePath(),
             'baseUrl' => $baseUrl ?? '',
+            'siteName' => $siteName,
             'csrfToken' => $csrfToken ?? '',
             'loggedIn' => $customer !== null,
             'otpMode' => Settings::get('otp_mode', 'disabled'),
+            'whatsappDigits' => $waDigits,
             'firebase' => [
                 'apiKey' => Settings::get('firebase_web_api_key', ''),
                 'authDomain' => Settings::get('firebase_auth_domain', ''),
@@ -57,6 +61,9 @@ $sitePhone = Settings::get('site_phone', '');
         <span><i class="bi bi-patch-check-fill text-warning me-1"></i>100% Authentic Organic &middot; All prices inclusive of GST</span>
         <span>
             <i class="bi bi-truck me-1"></i>Pan-India Shipping
+            <?php if ($waOrderUrl !== null): ?>
+                &middot; <a href="<?= Page::e($waOrderUrl) ?>" target="_blank" rel="noopener noreferrer" class="mf-wa-topbar-link"><i class="bi bi-whatsapp me-1"></i>Order on WhatsApp</a>
+            <?php endif; ?>
             <?php if ($sitePhone !== ''): ?> &middot; <i class="bi bi-telephone ms-2 me-1"></i><?= Page::e($sitePhone) ?><?php endif; ?>
         </span>
     </div>
@@ -120,7 +127,8 @@ $sitePhone = Settings::get('site_phone', '');
                 <p class="small mb-2 opacity-75"><?= Page::e($siteTagline) ?></p>
                 <p class="small mb-1"><i class="bi bi-geo-alt me-2 text-warning"></i><?= Page::e($siteAddress) ?></p>
                 <?php if ($siteEmail !== ''): ?><p class="small mb-1"><i class="bi bi-envelope me-2 text-warning"></i><a href="mailto:<?= Page::e($siteEmail) ?>"><?= Page::e($siteEmail) ?></a></p><?php endif; ?>
-                <?php if ($sitePhone !== ''): ?><p class="small mb-0"><i class="bi bi-telephone me-2 text-warning"></i><?= Page::e($sitePhone) ?></p><?php endif; ?>
+                <?php if ($sitePhone !== ''): ?><p class="small mb-1"><i class="bi bi-telephone me-2 text-warning"></i><?= Page::e($sitePhone) ?></p><?php endif; ?>
+                <?php if ($waOrderUrl !== null): ?><p class="small mb-0"><i class="bi bi-whatsapp me-2" style="color:#5ae28a"></i><a href="<?= Page::e($waOrderUrl) ?>" target="_blank" rel="noopener noreferrer">Order on WhatsApp (Pan-India)</a></p><?php endif; ?>
             </div>
             <div class="col-6 col-lg-2">
                 <h6 class="text-white fw-semibold mb-3">Shop</h6>
@@ -165,6 +173,17 @@ $sitePhone = Settings::get('site_phone', '');
         </div>
     </div>
 </footer>
+
+<?php if ($waOrderUrl !== null): ?>
+    <a href="<?= Page::e($waOrderUrl) ?>"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="mf-wa-float"
+       aria-label="Order on WhatsApp — Pan-India Shipping">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        <span class="mf-wa-float-label">Order on WhatsApp</span>
+    </a>
+<?php endif; ?>
 
 <script src="<?= Page::e(Url::asset('vendor/bootstrap/bootstrap.bundle.min.js')) ?>"></script>
 <script src="<?= Page::e(Url::asset('vendor/qrcode-generator/qrcode.min.js')) ?>"></script>

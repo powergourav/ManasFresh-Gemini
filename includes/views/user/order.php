@@ -39,9 +39,15 @@ document.addEventListener('DOMContentLoaded', async function () {
                 html += '<div class="alert alert-light border small mb-3"><strong>Tracking:</strong> ' + MFApi.esc(o.courier_name) + ' &middot; <code>' + MFApi.esc(o.tracking_number) + '</code></div>';
             }
 
+            const waDigits = window.MF_CONFIG && window.MF_CONFIG.whatsappDigits;
+            const waOrderSupport = waDigits
+                ? 'https://wa.me/' + encodeURIComponent(waDigits) + '?text=' + encodeURIComponent('Namaste ' + ((window.MF_CONFIG && window.MF_CONFIG.siteName) || 'ManasFresh') + '! I need Pan-India shipping / order help for Order ' + o.order_number + ' (Total: ' + MFApi.formatInr(o.final_amount) + ').')
+                : '';
+
             html += '<div class="d-flex flex-wrap gap-2 mb-3">'
                 + (o.invoice_url ? '<a target="_blank" class="btn btn-sm btn-mf-outline" href="' + MFApi.esc(o.invoice_url) + '"><i class="bi bi-file-earmark-text me-1"></i>Print Invoice (' + MFApi.esc(o.invoice_number) + ')</a>' : '')
                 + (o.credit_note_url ? '<a target="_blank" class="btn btn-sm btn-outline-warning" href="' + MFApi.esc(o.credit_note_url) + '"><i class="bi bi-receipt me-1"></i>Credit Note (' + MFApi.esc(o.credit_note_number) + ')</a>' : '')
+                + (waOrderSupport ? '<a target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-mf-whatsapp" href="' + MFApi.esc(waOrderSupport) + '"><i class="bi bi-whatsapp me-1"></i>WhatsApp Order Support</a>' : '')
                 + (o.can_cancel ? '<button type="button" id="cancel-ord-btn" class="btn btn-sm btn-outline-danger">Cancel Order</button>' : '')
                 + '</div>';
 

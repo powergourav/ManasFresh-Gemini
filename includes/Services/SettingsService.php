@@ -72,6 +72,14 @@ final class SettingsService
             }
         }
 
+        if (isset($input['whatsapp_number']) && trim((string) $input['whatsapp_number']) !== '') {
+            $waNorm = \ManasFresh\Core\Phone::normalize((string) $input['whatsapp_number']);
+            if ($waNorm === null) {
+                throw new ApiException(422, 'INVALID_WHATSAPP_NUMBER', 'Enter a valid +91 10-digit Indian WhatsApp mobile number (or leave blank to use Contact Phone).');
+            }
+            $merged['whatsapp_number'] = $waNorm;
+        }
+
         if (($merged['otp_mode'] ?? 'disabled') === 'dummy' && Config::isProduction()) {
             throw new ApiException(422, 'DUMMY_OTP_FORBIDDEN', 'Dummy OTP mode cannot be enabled in production.');
         }

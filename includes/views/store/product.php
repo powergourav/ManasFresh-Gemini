@@ -63,15 +63,29 @@ use ManasFresh\Http\Page;
                     <?php endif; ?>
                 </div>
 
-                <?php if ($product['in_stock']): ?>
-                    <div class="d-flex gap-2 align-items-center mb-4">
+                <?php
+                $prodPriceFormatted = Money::formatInr(Money::toPaise($product['effective_price']), $currencySymbol);
+                $prodAbsUrl = Url::absolute('product.php?slug=' . rawurlencode((string) $product['slug']));
+                $prodWaUrl = \ManasFresh\Services\WhatsApp::productOrderLink($product, $prodPriceFormatted, $prodAbsUrl, 1);
+                ?>
+                <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
+                    <?php if ($product['in_stock']): ?>
                         <label for="prod-qty" class="visually-hidden">Quantity</label>
                         <input type="number" id="prod-qty" class="form-control" style="width:90px" value="1" min="1" max="<?= min((int) $product['stock'], 50) ?>">
                         <button type="button" class="btn btn-mf-primary btn-lg px-4" data-add-to-cart data-product-id="<?= (int) $product['id'] ?>" data-qty-input="prod-qty">
                             <i class="bi bi-bag-plus me-2"></i>Add to Cart
                         </button>
-                    </div>
-                <?php endif; ?>
+                    <?php endif; ?>
+                    <?php if ($prodWaUrl !== null): ?>
+                        <a id="mf-prod-wa-btn"
+                           href="<?= Page::e($prodWaUrl) ?>"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-mf-whatsapp btn-lg px-4">
+                            <i class="bi bi-whatsapp me-2"></i><?= $product['in_stock'] ? 'Order on WhatsApp' : 'Enquire on WhatsApp' ?>
+                        </a>
+                    <?php endif; ?>
+                </div>
 
                 <div class="border rounded-3 p-3 bg-light">
                     <h2 class="h6 fw-semibold mb-2"><i class="bi bi-geo-alt me-1"></i>Check Delivery &amp; COD Availability</h2>
@@ -81,6 +95,14 @@ use ManasFresh\Http\Page;
                         <button type="submit" class="btn btn-sm btn-mf-outline">Check</button>
                     </form>
                     <div id="mf-pincode-result"></div>
+                    <?php if ($prodWaUrl !== null): ?>
+                        <div class="small text-muted mt-2">
+                            <i class="bi bi-truck me-1"></i>Pan-India shipping available &middot;
+                            <a href="<?= Page::e($prodWaUrl) ?>" target="_blank" rel="noopener noreferrer" class="mf-wa-link">
+                                <i class="bi bi-whatsapp me-1"></i>Confirm shipping on WhatsApp
+                            </a>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -98,4 +120,19 @@ document.querySelectorAll('[data-thumb-src]').forEach(function (el) {
         document.getElementById('mf-main-prod-img').src = el.getAttribute('data-thumb-src');
     });
 });
+(function () {
+    const qtyEl = document.getElementById('prod-qty');
+    const waBtn = document.getElementById('mf-prod-wa-btn');
+    if (!qtyEl || !waBtn) return;
+    const baseHref = waBtn.getAttribute('href') || '';
+    qtyEl.addEventListener('input', function () {
+        const q = Math.max(1, Math.min(50, parseInt(qtyEl.value, 10) || 1));
+        try {
+            const u = new URL(baseHref);
+            const txt = u.searchParams.get('text') || '';
+            u.searchParams.set('text', txt.replace(/Quantity: \d+/, 'Quantity: ' + q));
+            waBtn.setAttribute('href', u.toString());
+        } catch (_) {}
+    });
+})();
 </script>

@@ -93,7 +93,15 @@ $basePath = Url::basePath();
         <div class="col-6 col-lg-3">
             <div class="mf-trust-item h-100">
                 <div class="mf-trust-icon"><i class="bi bi-truck"></i></div>
-                <div><div class="fw-semibold small">Pan-India Delivery</div><div class="text-muted small">Check pincode live</div></div>
+                <div>
+                    <div class="fw-semibold small">Pan-India Delivery</div>
+                    <?php $homeWaUrl = \ManasFresh\Services\WhatsApp::generalOrderLink(); ?>
+                    <?php if ($homeWaUrl !== null): ?>
+                        <a href="<?= Page::e($homeWaUrl) ?>" target="_blank" rel="noopener noreferrer" class="small mf-wa-link"><i class="bi bi-whatsapp me-1"></i>Order on WhatsApp</a>
+                    <?php else: ?>
+                        <div class="text-muted small">Check pincode live</div>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
         <div class="col-6 col-lg-3">

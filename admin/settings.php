@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     unset($_POST['_csrf_token'], $_POST['_tab']);
     // Handle unchecked checkboxes explicitly per tab
     $boolMap = [
-        'general' => ['customer_panel_enabled'],
+        'general' => ['customer_panel_enabled', 'whatsapp_enabled'],
         'gst' => ['gst_enabled', 'allow_interstate_without_gstin'],
         'payments' => ['wallet_enabled', 'upi_enabled', 'bank_enabled', 'cod_enabled'],
         'partial' => ['partial_advance_enabled', 'partial_advance_required_for_cod'],
@@ -70,12 +70,14 @@ ob_start();
         <div class="col-md-6"><label class="form-label small">Tagline</label><input class="form-control form-control-sm" name="site_tagline" value="<?= $g('site_tagline') ?>"></div>
         <div class="col-md-4"><label class="form-label small">Contact Email</label><input class="form-control form-control-sm" name="site_email" value="<?= $g('site_email') ?>"></div>
         <div class="col-md-4"><label class="form-label small">Contact Phone</label><input class="form-control form-control-sm" name="site_phone" value="<?= $g('site_phone') ?>"></div>
+        <div class="col-md-4"><label class="form-label small">WhatsApp Order Number</label><input class="form-control form-control-sm" name="whatsapp_number" value="<?= $g('whatsapp_number') ?>" placeholder="Blank = Contact Phone"></div>
         <div class="col-md-4"><label class="form-label small">Timezone</label><input class="form-control form-control-sm" name="timezone" value="<?= $g('timezone') ?>"></div>
         <div class="col-md-8"><label class="form-label small">Contact Address (site_address)</label><input class="form-control form-control-sm" name="site_address" value="<?= $g('site_address') ?>"></div>
         <div class="col-md-4"><label class="form-label small">Low Stock Threshold</label><input class="form-control form-control-sm" type="number" name="low_stock_threshold" value="<?= $g('low_stock_threshold') ?>"></div>
         <div class="col-md-4"><label class="form-label small">Volumetric Divisor</label><input class="form-control form-control-sm" type="number" name="volumetric_divisor" value="<?= $g('volumetric_divisor') ?>"></div>
         <div class="col-md-4"><label class="form-label small">Weight Rounding</label><select class="form-select form-select-sm" name="weight_rounding_mode"><option value="next_0_5kg" <?= $opt('weight_rounding_mode','next_0_5kg') ?>>next_0_5kg</option><option value="next_1kg" <?= $opt('weight_rounding_mode','next_1kg') ?>>next_1kg</option><option value="next_0_1kg" <?= $opt('weight_rounding_mode','next_0_1kg') ?>>next_0_1kg</option></select></div>
-        <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" name="customer_panel_enabled" value="1" <?= $chk('customer_panel_enabled') ?>><label class="form-check-label small">Customer panel enabled</label></div></div>
+        <div class="col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="customer_panel_enabled" value="1" <?= $chk('customer_panel_enabled') ?>><label class="form-check-label small">Customer panel enabled</label></div></div>
+        <div class="col-md-6"><div class="form-check"><input class="form-check-input" type="checkbox" name="whatsapp_enabled" value="1" <?= Settings::get('whatsapp_enabled', '1') !== '0' ? 'checked' : '' ?>><label class="form-check-label small">Show WhatsApp Order Connect links (Pan-India Shipping)</label></div></div>
 
     <?php elseif ($tab === 'gst'): ?>
         <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" name="gst_enabled" value="1" <?= $chk('gst_enabled') ?>><label class="form-check-label small fw-semibold">Enable GST calculation (requires valid seller GSTIN)</label></div></div>
